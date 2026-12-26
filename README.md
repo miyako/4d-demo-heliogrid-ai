@@ -84,4 +84,6 @@ The token counts are the API usage fields, summed once per response. Elapsed tim
 
 ## Credits
 
+4D conventions, pitfalls and the form and catalog schemas came from [miyako/skills](https://github.com/miyako/skills) (`4d-skills`), read during the build.
+
 Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Geocoding © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. All companies, people and sites are fictional.
