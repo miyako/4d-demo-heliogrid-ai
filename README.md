@@ -2,7 +2,7 @@
 
 Renewable energy asset management for an independent solar operator, as a native 4D 21.3 desktop application: installations, inverters and strings, maintenance contracts, technicians, inspections, production, faults, work orders and performance reports.
 
-**Site:** <https://miyako.github.io/4d-demo-heliogrid-ai/> · **Brochure:** [PDF](site/public/HelioGrid-brochure.pdf)
+**Site:** <https://miyako.github.io/4d-demo-heliogrid-ai/> · **Brochure:** [PDF](site/public/HelioGrid-brochure.pdf) · Business brief: [BRIEF.md](BRIEF.md) · Assignment: [INSTRUCTIONS.md](INSTRUCTIONS.md)
 
 ![Overview](docs/screenshots/01-overview.png)
 
