@@ -1,0 +1,16 @@
+VALID   Project/Sources/Forms/CompleteDialog/form.4DForm
+VALID   Project/Sources/Forms/Doc_Chart/form.4DForm
+VALID   Project/Sources/Forms/Doc_Footer/form.4DForm
+VALID   Project/Sources/Forms/Doc_H/form.4DForm
+VALID   Project/Sources/Forms/Doc_Head/form.4DForm
+VALID   Project/Sources/Forms/Doc_Header/form.4DForm
+VALID   Project/Sources/Forms/Doc_KPI/form.4DForm
+VALID   Project/Sources/Forms/Doc_KV/form.4DForm
+VALID   Project/Sources/Forms/Doc_Row/form.4DForm
+VALID   Project/Sources/Forms/Doc_Sign/form.4DForm
+VALID   Project/Sources/Forms/Doc_Spacer/form.4DForm
+VALID   Project/Sources/Forms/Doc_Text/form.4DForm
+VALID   Project/Sources/Forms/FaultDialog/form.4DForm
+VALID   Project/Sources/Forms/Main/form.4DForm
+VALID   Project/Sources/Forms/ScheduleDialog/form.4DForm
+VALID   Project/Sources/Forms/SiteDialog/form.4DForm

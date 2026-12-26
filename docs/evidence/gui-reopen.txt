@@ -1,0 +1,7 @@
+PASS after reopen: fault still resolved [FLT-0097]
+PASS after reopen: work order still completed [WO-0132]
+PASS after reopen: November report still issued
+PASS after reopen: forecast cache kept [84]
+PASS after reopen: appearance preference kept [Meadow]
+PASS after reopen: seed not repeated, added site kept [13]
+TOTAL 6 failed 0

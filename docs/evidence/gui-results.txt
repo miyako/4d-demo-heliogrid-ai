@@ -1,0 +1,20 @@
+PASS live Open-Meteo forecast for every site [12/12, rows 84]
+PASS live geocoding request [Plaza de las Tendillas, Centro Comercial, Distrito Centro, Córdoba, Andalucía, España]
+PASS tour step 1 displayed [Step 1 of 7 — Read the exceptions]
+PASS map hit-testing resolves a pin to its site [site-4]
+PASS tour scenario: fault resolved [FLT-0097 resolved]
+PASS tour scenario: work order completed [WO-0132 completed]
+PASS tour scenario: one fan consumed [89]
+PASS tour step 7 displayed [Step 7 of 7 — Trace it]
+PASS theme applied: Midnight
+PASS theme applied: Meadow
+PASS fault dialog records a fault
+PASS schedule dialog refuses a taken slot [Carmen Vidal is already booked on WO-0085 (08:00–12:00).]
+PASS schedule dialog books the suggested slot
+PASS completion dialog refuses over-allocation [Not enough stock of IGBT power module 125 kW: 1 available, 5 requested.]
+PASS completion dialog completes the order
+PASS add-site dialog geocodes the address [1 match(es)]
+PASS add-site dialog creates the site [1 match(es)]
+PASS a site without equipment displays [0.0 kWp DC · 0.0 kW AC · 0 modules
+30 days: 0 kWh · PR 0.0 % · availability 100.0 %]
+TOTAL 18 failed 0

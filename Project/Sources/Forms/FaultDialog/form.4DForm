@@ -1,0 +1,219 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"width": 480,
+	"height": 290,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"destination": "detailScreen",
+	"windowTitle": "Report a fault",
+	"method": "method.4dm",
+	"events": [
+		"onLoad",
+		"onClick",
+		"onDoubleClick",
+		"onSelectionChange",
+		"onDataChange",
+		"onTimer"
+	],
+	"pages": [
+		{
+			"objects": {
+				"bg_dlg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 480,
+					"height": 290,
+					"borderRadius": 0,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				}
+			}
+		},
+		{
+			"objects": {
+				"m_site": {
+					"type": "text",
+					"left": 20,
+					"top": 24,
+					"width": 110,
+					"height": 18,
+					"text": "Site",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"textAlign": "left"
+				},
+				"dd_site": {
+					"type": "dropdown",
+					"left": 140,
+					"top": 20,
+					"width": 320,
+					"height": 24,
+					"dataSource": "Form.dd_site",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onDataChange"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"m_inv": {
+					"type": "text",
+					"left": 20,
+					"top": 60,
+					"width": 110,
+					"height": 18,
+					"text": "Equipment",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"textAlign": "left"
+				},
+				"dd_inv": {
+					"type": "dropdown",
+					"left": 140,
+					"top": 56,
+					"width": 320,
+					"height": 24,
+					"dataSource": "Form.dd_inv",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onDataChange"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"m_code": {
+					"type": "text",
+					"left": 20,
+					"top": 96,
+					"width": 110,
+					"height": 18,
+					"text": "Fault",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"textAlign": "left"
+				},
+				"dd_code": {
+					"type": "dropdown",
+					"left": 140,
+					"top": 92,
+					"width": 320,
+					"height": 24,
+					"dataSource": "Form.dd_code",
+					"dataSourceTypeHint": "object",
+					"events": [
+						"onDataChange"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"m_date": {
+					"type": "text",
+					"left": 20,
+					"top": 132,
+					"width": 110,
+					"height": 18,
+					"text": "Detected on",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"textAlign": "left"
+				},
+				"in_date": {
+					"type": "input",
+					"left": 140,
+					"top": 128,
+					"width": 120,
+					"height": 22,
+					"dataSource": "Form.date",
+					"dataSourceTypeHint": "date",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"multiline": "no",
+					"events": [
+						"onDataChange"
+					],
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"m_hour": {
+					"type": "text",
+					"left": 20,
+					"top": 168,
+					"width": 110,
+					"height": 18,
+					"text": "Hour (0–23)",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"textAlign": "left"
+				},
+				"in_hour": {
+					"type": "input",
+					"left": 140,
+					"top": 164,
+					"width": 60,
+					"height": 22,
+					"dataSource": "Form.hour",
+					"dataSourceTypeHint": "integer",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"multiline": "no",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"m_msg": {
+					"type": "input",
+					"left": 20,
+					"top": 214,
+					"width": 440,
+					"height": 32,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"hideFocusRing": true,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"textAlign": "left",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"scrollbarVertical": "automatic"
+				},
+				"btnCancel": {
+					"type": "button",
+					"left": 260,
+					"top": 250,
+					"width": 90,
+					"height": 26,
+					"text": "Cancel",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"action": "cancel"
+				},
+				"btnOK": {
+					"type": "button",
+					"left": 360,
+					"top": 250,
+					"width": 100,
+					"height": 26,
+					"text": "OK",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"defaultButton": true
+				}
+			}
+		}
+	]
+}

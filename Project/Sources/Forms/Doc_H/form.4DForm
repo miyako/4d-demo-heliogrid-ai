@@ -1,0 +1,53 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"destination": "detailPrinter",
+	"width": 523,
+	"height": 30,
+	"markerHeader": 0,
+	"markerBody": 30,
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"t": {
+					"type": "input",
+					"left": 0,
+					"top": 9,
+					"width": 523,
+					"height": 16,
+					"fontFamily": "Helvetica",
+					"fontSize": 11,
+					"stroke": "#1B2436",
+					"textAlign": "left",
+					"dataSource": "Form.text",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"multiline": "no",
+					"hideFocusRing": true,
+					"fontWeight": "bold"
+				},
+				"u": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 26,
+					"width": 36,
+					"height": 2,
+					"fill": "#E08E00",
+					"stroke": "transparent",
+					"borderRadius": 0
+				}
+			}
+		}
+	]
+}

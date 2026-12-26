@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../assets/hero.jpg';
+import tech from '../assets/tech.jpg';
+
+const shots = import.meta.glob('../../../docs/screenshots/*.png', { eager: true });
+const shot = (name) => shots[`../../../docs/screenshots/${name}.png`].default;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const repo = 'https://github.com/miyako/4d-demo-heliogrid-ai';
+
+const features = [
+  { e: 'Asset explorer', t: 'From the map down to the string', p: 'Twelve installations across Spain and Portugal on a clickable map. Open a site to see its inverters, strings, contract, live seven-day forecast and thirty days of production against expectation.', s: '02-assets', a: 'Assets page with a map of Iberia and the selected site La Campiña' },
+  { e: 'Fault analysis', t: 'Which faults are costing energy', p: 'Triage with contractual response times, lost energy by cause, mean time to repair by inverter model and faults per month. Click a bar to drill into the records behind it.', s: '03-faults-triage', a: 'Fault list with response deadlines and three analysis charts' },
+  { e: 'Maintenance planner', t: 'A week of technicians at a glance', p: 'Preventive visits are generated from plans and corrective orders from faults. Scheduling refuses double bookings, weekends and over-long days.', s: '05-planner-scheduled', a: 'Weekly technician board with work orders' },
+  { e: 'Contract settlement', t: 'Monthly reports that do not change later', p: 'Performance ratio and availability are settled against the contract, with penalties and caps. Each issued report is a numbered, versioned snapshot exported to PDF.', s: '07-reports', a: 'Reports page showing the November settlement for Viñedo Alto' },
+];
+const more = [
+  { s: '18-dialog-complete-rollback', c: 'Ask for five IGBT modules when one is in stock: the whole completion rolls back.' },
+  { s: '17-dialog-schedule-conflict', c: 'A taken slot is refused with the name of the order that holds it.' },
+  { s: '11-overview-midnight', c: 'Solar theme, dark appearance.' },
+  { s: '14-planner-meadow', c: 'Meadow theme. Three theme families, each light and dark.' },
+  { s: '08-search-tour', c: 'Search across sites, faults, work orders and documents, with the guided tour open.' },
+  { s: '10-settings', c: 'Preferences, demo data and the provenance of every external request.' },
+];
+---
+<Base title="HelioGrid — solar asset management, built natively in 4D" description="A native 4D desktop application for an independent solar operator: assets, faults, maintenance, contractual performance and PDF reports.">
+  <header class="hero">
+    <Image src={hero} alt="Illustration of a technician walking between rows of solar panels at dusk" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+    <div class="text">
+      <div class="wrap">
+        <p class="eyebrow">A native 4D desktop application</p>
+        <h1>HelioGrid</h1>
+        <p>Renewable energy asset management for an independent solar operator: what is producing, what is broken, who is going, and what the contract says you owe.</p>
+        <a class="btn" href={repo}>Source and setup</a>
+        <a class="btn ghost" href={`${base}HelioGrid-brochure.pdf`}>Brochure (PDF)</a>
+        <a class="btn ghost" href="#tour">See the workflow</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">The demonstration portfolio</p>
+        <h2>One screen says where to look first</h2>
+        <p class="lede">All companies, people, sites and production figures are synthetic and generated deterministically, as of 15 December 2026. Weather forecasts and geocoding are real, live calls to free services.</p>
+        <div class="stats">
+          <div class="stat"><b>12</b><span>sites, 34 inverters, 272 strings</span></div>
+          <div class="stat"><b>13,940</b><span>daily production records</span></div>
+          <div class="stat"><b>88 / 88</b><span>automated acceptance checks passed</span></div>
+          <div class="stat"><b>18 + 6</b><span>in-app and after-reopen checks passed</span></div>
+        </div>
+        <figure style="margin-top:36px">
+          <div class="shot"><Image src={shot('01-overview')} alt="Overview with key figures, production chart, forecast, site ranking and exception list" widths={[640, 1280]} sizes="(max-width:1120px) 100vw, 1072px" /></div>
+          <figcaption>Screenshot of the running application: portfolio health, the exception centre and the week ahead.</figcaption>
+        </figure>
+        {features.map((f, i) => (
+          <div class={`feature ${i % 2 ? 'flip' : ''}`}>
+            <div><p class="eyebrow">{f.e}</p><h3>{f.t}</h3><p>{f.p}</p></div>
+            <figure class="shot"><Image src={shot(f.s)} alt={f.a} widths={[640, 1280]} sizes="(max-width:820px) 100vw, 660px" /></figure>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="tour">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Guided scenario</p>
+          <h2>An inverter trips at La Campiña</h2>
+          <ol class="steps">
+            <li>The overview flags a critical fault past its contractual response time.</li>
+            <li>Find the inverter on the map and in the asset hierarchy; fetch the weather.</li>
+            <li>Acknowledge it and raise a work order. A second order is refused.</li>
+            <li>Book a technician; an occupied slot is refused.</li>
+            <li>Complete the job. Stock, costs, fault and inverter status change together, or not at all.</li>
+            <li>Settle November for Viñedo Alto and issue the PDF report.</li>
+            <li>Find everything you just created with one search.</li>
+          </ol>
+          <p>The tour is built into the application, with a “Do it for me” button on every step.</p>
+        </div>
+        <Image src={tech} alt="Illustration of a technician checking an inverter cabinet with a thermal camera" widths={[520, 1040]} sizes="(max-width:820px) 100vw, 520px" />
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">Details</p>
+        <h2>Refusals, themes and traceability</h2>
+        <div class="grid">
+          {more.map((m) => (
+            <figure><div class="shot"><Image src={shot(m.s)} alt={m.c} widths={[480, 960]} sizes="(max-width:820px) 100vw, 520px" /></div><figcaption>{m.c}</figcaption></figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Documents</p>
+          <h2>Printed by 4D, exported to PDF</h2>
+          <p>Three data-driven documents, generated by the application during the test run:</p>
+          <ul>
+            <li><a href={`${base}samples/performance-report.pdf`}>Monthly performance report</a> (2 pages)</li>
+            <li><a href={`${base}samples/job-sheet.pdf`}>Technician job sheet</a> (1 page)</li>
+            <li><a href={`${base}samples/site-dossier.pdf`}>Site dossier</a> (3 pages)</li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Run it</p>
+          <h2>4D 21.3 or later, macOS</h2>
+          <p>Clone, open <code>Project/HelioGrid.4DProject</code>, and create a data file when asked. The demo data loads itself.</p>
+          <pre>git clone {repo}.git</pre>
+          <p>No 4D Web Server, no plug-ins, no paid APIs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">What it is not</p>
+        <h2>Limits worth knowing</h2>
+        <ul>
+          <li>Single user, local data: multi-user conflicts are not tested. Only macOS was tested.</li>
+          <li>Network calls are synchronous, so the window waits while a service answers.</li>
+          <li>The coastline is schematic, and customers, contracts and equipment have no editing screens.</li>
+          <li>The GUI checks drive the same handlers as the buttons; they do not synthesise mouse clicks.</li>
+        </ul>
+        <p>The full list is in <a href={`${repo}/blob/main/docs/limitations.md`}>docs/limitations.md</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      HelioGrid is a demonstration application. Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0); geocoding © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Illustrations generated with ByteDance Seedream 4.5 through OpenRouter; screenshots are from the running application. Built with Claude Code.
+    </div>
+  </footer>
+</Base>

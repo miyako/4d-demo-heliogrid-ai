@@ -1,0 +1,214 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"width": 560,
+	"height": 440,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"destination": "detailScreen",
+	"windowTitle": "Complete work order",
+	"method": "method.4dm",
+	"events": [
+		"onLoad",
+		"onClick",
+		"onDoubleClick",
+		"onSelectionChange",
+		"onDataChange",
+		"onTimer"
+	],
+	"pages": [
+		{
+			"objects": {
+				"bg_dlg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 560,
+					"height": 440,
+					"borderRadius": 0,
+					"stroke": "#CCCCCC",
+					"fill": "#FFFFFF"
+				}
+			}
+		},
+		{
+			"objects": {
+				"t_what": {
+					"type": "input",
+					"left": 20,
+					"top": 16,
+					"width": 520,
+					"height": 20,
+					"dataSource": "Form.what",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"hideFocusRing": true,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 13,
+					"textAlign": "left",
+					"multiline": "no",
+					"fontWeight": "bold"
+				},
+				"m_partsHint": {
+					"type": "text",
+					"left": 20,
+					"top": 44,
+					"width": 520,
+					"height": 16,
+					"text": "Type the quantity used for each part (click a Qty cell).",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"textAlign": "left"
+				},
+				"lb_use": {
+					"type": "listbox",
+					"left": 20,
+					"top": 64,
+					"width": 520,
+					"height": 210,
+					"listboxType": "collection",
+					"dataSource": "Form.useRows",
+					"columns": [
+						{
+							"name": "lb_use_c0",
+							"dataSource": "This.name",
+							"width": 300,
+							"minWidth": 30,
+							"truncateMode": "withEllipsis",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_use_h0",
+								"text": "Part"
+							}
+						},
+						{
+							"name": "lb_use_c1",
+							"dataSource": "This.stock",
+							"width": 100,
+							"minWidth": 30,
+							"truncateMode": "none",
+							"enterable": false,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_use_h1",
+								"text": "In stock"
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "lb_use_c2",
+							"dataSource": "This.qty",
+							"width": 100,
+							"minWidth": 30,
+							"truncateMode": "none",
+							"enterable": true,
+							"verticalAlign": "middle",
+							"header": {
+								"name": "lb_use_h2",
+								"text": "Qty used"
+							},
+							"textAlign": "center"
+						}
+					],
+					"selectionMode": "single",
+					"rowHeight": "24px",
+					"resizingMode": "legacy",
+					"scrollbarHorizontal": "hidden",
+					"borderStyle": "none",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"horizontalLineStroke": "transparent",
+					"verticalLineStroke": "transparent",
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick",
+						"onClick",
+						"onDataChange"
+					]
+				},
+				"m_notes": {
+					"type": "text",
+					"left": 20,
+					"top": 288,
+					"width": 110,
+					"height": 18,
+					"text": "Findings",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"textAlign": "left"
+				},
+				"in_notes": {
+					"type": "input",
+					"left": 140,
+					"top": 284,
+					"width": 400,
+					"height": 60,
+					"dataSource": "Form.notes",
+					"dataSourceTypeHint": "text",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"multiline": "yes",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"m_msg": {
+					"type": "input",
+					"left": 20,
+					"top": 364,
+					"width": 520,
+					"height": 32,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"fill": "transparent",
+					"hideFocusRing": true,
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"textAlign": "left",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"scrollbarVertical": "automatic"
+				},
+				"btnCancel": {
+					"type": "button",
+					"left": 340,
+					"top": 400,
+					"width": 90,
+					"height": 26,
+					"text": "Cancel",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"action": "cancel"
+				},
+				"btnOK": {
+					"type": "button",
+					"left": 440,
+					"top": 400,
+					"width": 100,
+					"height": 26,
+					"text": "OK",
+					"events": [
+						"onClick"
+					],
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"defaultButton": true
+				}
+			}
+		}
+	]
+}

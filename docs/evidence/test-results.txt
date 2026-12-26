@@ -1,0 +1,89 @@
+PASS sampleData · 12 sites, 34 inverters [34]
+PASS sampleData · production history present [13940]
+PASS sampleData · seeding again is a no-op
+PASS sampleData · no negative stock
+PASS sampleData · stock equals sum of movements [0 mismatched]
+PASS sampleData · no technician double booking in data [0 overlaps]
+PASS relationships · site -> inverters -> strings
+PASS relationships · site -> customer [Cooperativa Olivar del Sur]
+PASS relationships · one active contract per site
+PASS relationships · superseded revisions are retained
+PASS relationships · derived capacity matches strings [393.12]
+PASS calculations · expected yield 100 kWp x 5 kWh/m2 x 80% = 400 kWh
+PASS calculations · performance ratio 400/(100x5) = 80%
+PASS calculations · performance ratio with no sun is 0
+PASS calculations · availability 1 - 20/1000 = 98%
+PASS calculations · penalty (3 + 1 points) x 100 = 400 [400]
+PASS calculations · penalty capped at 50% of monthly fee [500]
+PASS calculations · no penalty when guarantees are met
+PASS calculations · monthly energy equals persisted rows [31075]
+PASS calculations · monthly PR is physically plausible [77.97110899301]
+PASS calculations · underperforming site accrues a penalty
+PASS searching · text search finds a site
+PASS searching · combined status + severity filter [2]
+PASS searching · date range filter [8]
+PASS searching · related-entity search (customer name)
+PASS searching · capacity range
+PASS searching · CSV export has header and one line per row
+PASS parsing · forecast fixture: two days
+PASS parsing · hourly W/m2 summed to kWh/m2 [1.5]
+PASS parsing · malformed forecast is rejected
+PASS parsing · geocoding fixture parsed
+PASS parsing · URL encoding (UTF-8) [%C3%89vora%2C%20PT]
+PASS faultWorkflow · fault can be reported
+PASS faultWorkflow · duplicate open fault refused [An identical fault is already open on this equipment.]
+PASS faultWorkflow · inverter marked faulted
+PASS faultWorkflow · future detection date refused
+PASS faultWorkflow · foreign inverter refused
+PASS faultWorkflow · acknowledge open fault
+PASS faultWorkflow · cannot acknowledge twice
+PASS faultWorkflow · anomaly scan finds the silent string failure [FLT-0104]
+PASS faultWorkflow · anomaly scan is idempotent
+PASS faultWorkflow · unacknowledged critical fault breaches SLA [33]
+PASS workOrderWorkflow · work order created from fault
+PASS workOrderWorkflow · second work order for same fault refused
+PASS workOrderWorkflow · completion before start refused
+PASS workOrderWorkflow · scheduled into the suggested slot
+PASS workOrderWorkflow · fault moves to assigned
+PASS workOrderWorkflow · start
+PASS workOrderWorkflow · cannot cancel once started
+PASS workOrderWorkflow · complete with one part
+PASS workOrderWorkflow · stock decreased by one
+PASS workOrderWorkflow · fault resolved
+PASS workOrderWorkflow · completion is not repeatable
+PASS workOrderWorkflow · audit trail recorded
+PASS rollback · over-allocation refused [Not enough stock of IGBT power module 125 kW: 1 available, 5 requested.]
+PASS rollback · first part line rolled back [60]
+PASS rollback · no usage or movement left behind
+PASS rollback · work order still in progress
+PASS rollback · negative stock adjustment refused
+PASS scheduling · double booking detected [Carmen Vidal is already booked on WO-0085 (08:00–12:00).]
+PASS scheduling · weekend refused
+PASS scheduling · outside working hours refused
+PASS scheduling · schedule into a taken slot refused
+PASS scheduling · refused schedule leaves draft
+PASS scheduling · past date refused
+PASS scheduling · cancel a draft
+PASS preventive · due plans generate drafts [8]
+PASS preventive · generating again creates nothing
+PASS documents · performance report issued
+PASS documents · reissue with same figures returns same document
+PASS documents · document total equals production records [22620.7]
+PASS documents · corrected data produces version 2 [2]
+PASS documents · version 1 snapshot unchanged
+PASS documents · month outside contract refused
+PASS documents · job sheet issued
+PASS documents · site dossier issued
+PASS documents · PDF written: performance-report.pdf [2 page(s)]
+PASS documents · PDF written: job-sheet.pdf [1 page(s)]
+PASS documents · PDF written: site-dossier.pdf [3 page(s)]
+PASS preferences · preferences persist across instances
+PASS preferences · history is de-duplicated, newest first
+PASS preferences · damaged preference file falls back to defaults
+PASS charts · map SVG renders (with escaping) [600x400]
+PASS charts · production chart renders from records [600x200]
+PASS charts · theme solar has light and dark
+PASS charts · theme meadow has light and dark
+PASS charts · theme ember has light and dark
+PASS resetting · demo reset restores the seed [ 102]
+TOTAL 88 passed 88 failed 0
